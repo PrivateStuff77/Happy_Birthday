@@ -1,9 +1,11 @@
 <div class="page-root">
 
+  <!-- Background -->
   <div class="bg-image" [ngStyle]="{ 'background-image': 'url(' + BACKGROUND_IMAGE + ')' }">
     <div class="bg-overlay"></div>
   </div>
 
+  <!-- Music -->
   <audio #audioEl [src]="BACKGROUND_MUSIC"></audio>
 
   <!-- Sound Button -->
@@ -61,7 +63,9 @@
             <lucide-icon name="heart" size="20"></lucide-icon>
             <span class="title">Wishing You the Best</span>
           </div>
-          <lucide-icon [name]="expandedCard === 'wish' ? 'chevron-up' : 'chevron-down'" size="18"></lucide-icon>
+          <lucide-icon
+            [name]="expandedCard === 'wish' ? 'chevron-up' : 'chevron-down'"
+            size="18"></lucide-icon>
         </button>
 
         <div *ngIf="expandedCard === 'wish'" class="card-body">
@@ -77,15 +81,17 @@
             <lucide-icon name="gift" size="20"></lucide-icon>
             <span class="title">Special Gifts</span>
           </div>
-          <lucide-icon [name]="expandedCard === 'gifts' ? 'chevron-up' : 'chevron-down'" size="18"></lucide-icon>
+          <lucide-icon
+            [name]="expandedCard === 'gifts' ? 'chevron-up' : 'chevron-down'"
+            size="18"></lucide-icon>
         </button>
 
         <div *ngIf="expandedCard === 'gifts'" class="card-body">
           <div class="gifts-grid">
             <button
               class="gift-btn"
-              *ngFor="let p of pdfFiles; let i = index"
-              (click)="downloadPDF(p.url, 'Gift-' + (i+1) + '.pdf')">
+              *ngFor="let p of pdfFiles"
+              (click)="openGift(p.url)">
               <lucide-icon name="download" size="16"></lucide-icon>
               {{ p.name }}
             </button>
